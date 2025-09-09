@@ -1,0 +1,87 @@
+import com.nasky.dataclassification.entity.FileRules;
+
+rule "Top Secret Files"
+when
+    $fileRules: FileRules(confidentialityLevel == "TopSecret")
+then
+    $fileRules.setClassification("Top Secret");
+end
+
+rule "Confidential Files"
+when
+    $fileRules: FileRules(confidentialityLevel == "Confidential")
+then
+    $fileRules.setClassification("Confidential");
+end
+
+rule "Public Files"
+when
+    $fileRules: FileRules(confidentialityLevel == "Public")
+then
+    $fileRules.setClassification("Public");
+end
+
+rule "Text Files"
+when
+    $fileRules: FileRules(dataType == "Text")
+then
+    $fileRules.setClassification($fileRules.getClassification() + " - Text");
+end
+
+rule "Image Files"
+when
+    $fileRules: FileRules(dataType == "Image")
+then
+    $fileRules.setClassification($fileRules.getClassification() + " - Image");
+end
+
+rule "Video Files"
+when
+    $fileRules: FileRules(dataType == "Video")
+then
+    $fileRules.setClassification($fileRules.getClassification() + " - Video");
+end
+
+rule "High Usage Files"
+when
+    $fileRules: FileRules(usageCount >= 100)
+then
+    $fileRules.setClassification($fileRules.getClassification() + " - High Usage");
+end
+
+rule "Medium Usage Files"
+when
+    $fileRules: FileRules(usageCount >= 50 && usageCount < 100)
+then
+    $fileRules.setClassification($fileRules.getClassification() + " - Medium Usage");
+end
+
+rule "Low Usage Files"
+when
+    $fileRules: FileRules(usageCount < 50)
+then
+    $fileRules.setClassification($fileRules.getClassification() + " - Low Usage");
+end
+
+rule "Large Files"
+when
+    $fileRules: FileRules(size > 1000000)
+then
+    $fileRules.setClassification($fileRules.getClassification() + " - Large size");
+end
+
+rule "Medium Files"
+when
+    $fileRules: FileRules(size > 500000 && size <= 1000000)
+then
+    $fileRules.setClassification($fileRules.getClassification() + " - Medium size");
+end
+
+rule "Small Files"
+when
+    $fileRules: FileRules(size <= 500000)
+then
+    $fileRules.setClassification($fileRules.getClassification() + " - Small size");
+end
+
+

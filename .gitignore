@@ -1,0 +1,98 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IDE
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Security - CRITICAL: Never commit these files
+src/main/resources/keys/
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+*.truststore
+
+# Environment and Configuration
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+application-local.properties
+application-dev.properties
+application-prod.properties
+application-secret.properties
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Application specific
+file_usages.json
+SystemMetrics.jpeg
+encryption-times.jpg
+SystemMetrics.jpg
+
+# Nightfall API keys and sensitive data
+nightfall-config.json
+api-keys.properties
+
+# Monitoring and metrics
+metrics/
+charts/
+reports/
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Test files
+test-files/
+sample-data/
